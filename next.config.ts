@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   // Old school-site links. Pages that explained the programme in detail were taken down and now lead to the overview.
   async redirects() {
     return [
+      { source: "/:path*", has: [{ type: "host", value: "www.anvaddya.com" }], destination: "https://anvaddya.com/:path*", permanent: true },
       {
         source:
           "/:page(for-schools|faq)",

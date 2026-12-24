@@ -4,6 +4,12 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // The domain is registered at Hostinger, with its nameservers pointed at Cloudflare. Email stays at Hostinger.
+  "routes": [
+    { "pattern": "anvaddya.com", "custom_domain": true },
+    { "pattern": "www.anvaddya.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true }
 }

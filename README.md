@@ -111,6 +111,6 @@ This is a public website. Keep Orbit to headlines: do **not** publish the sessio
 ## Hosting
 
 - `npm run deploy` builds the site and puts it on Cloudflare Workers (settings in `wrangler.jsonc` and `open-next.config.ts`).
-- `.env.production` holds the public site address and the address of the APK downloads (a GitHub release). When the site moves to anvaddya.com, change `NEXT_PUBLIC_SITE_URL` and deploy again.
+- `.env.production` holds the public site address and the address of the APK downloads (a GitHub release). The domain is registered at Hostinger and its DNS is on Cloudflare; the email records there must stay.
 - The enquiry form needs three secrets: `npx wrangler secret put RESEND_API_KEY`, `ENQUIRY_TO_EMAIL` and `ENQUIRY_FROM_EMAIL`.
 - The Orbit One login address is `cta.login` in `src/content/site.ts`.
