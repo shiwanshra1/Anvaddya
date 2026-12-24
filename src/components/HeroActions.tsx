@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, LogIn } from "lucide-react";
 import { cta } from "@/content/site";
 
 export function HeroActions({ className = "" }: { className?: string }) {
@@ -22,6 +22,15 @@ export function HeroActions({ className = "" }: { className?: string }) {
         <span>See Orbit for Schools</span>
         <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
       </Link>
+
+      {/* Existing schools, staff, parents and students: the Orbit One web app */}
+      <a
+        href={cta.login.href}
+        className="inline-flex min-h-12 items-center gap-2 px-2 text-sm font-semibold text-[#2B1810] underline decoration-[#F45A0A] decoration-2 underline-offset-4 hover:text-[#D94B06]"
+      >
+        <LogIn className="h-4 w-4" aria-hidden="true" />
+        {cta.login.label}
+      </a>
     </div>
   );
 }

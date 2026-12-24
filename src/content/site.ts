@@ -13,6 +13,8 @@ export const site = {
   },
 } as const;
 
+const orbitOneLogin = "https://orbit-one.anvaddya-api.workers.dev/sign-in";
+
 export const cta = {
   /** School enquiries: used across the Orbit pages. */
   primary: { label: "Discuss a School Partnership", href: "/contact?type=school" },
@@ -22,6 +24,8 @@ export const cta = {
   mentor: { label: "Become a Mentor", href: "/contact?type=mentor" },
   programme: { label: "Explore Orbit", href: "/orbit" },
   schools: { label: "Orbit for Schools", href: "/orbit/for-schools" },
+  /** The Orbit One web app. Change this if the app moves to its own domain, e.g. one.anvaddya.com. */
+  login: { label: "Log in to Orbit One", href: orbitOneLogin },
 } as const;
 
 export const orbitBrochure = "/downloads/anvaddya-orbit-brochure.pdf";
@@ -38,6 +42,7 @@ export const navigation: NavItem[] = [
       { label: "Anvaddya Orbit", href: "/orbit", description: "Our applied STEM programme for schools" },
       { label: "For Schools", href: "/orbit/for-schools", description: "How Orbit fits around your school" },
       { label: "FAQ", href: "/orbit/faq", description: "Common questions from schools and parents" },
+      { label: "Log in to Orbit One", href: orbitOneLogin, description: "For schools, parents and students already with us" },
     ],
   },
   { label: "Solutions", href: "/solutions", description: "AI, automation, data, IoT and cloud for six industries" },

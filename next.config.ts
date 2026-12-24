@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   poweredByHeader: false,
+  // Pictures are already web-sized; this avoids needing a paid image service on the host.
+  images: { unoptimized: true },
   // Old school-site links. Pages that explained the programme in detail were taken down and now lead to the overview.
   async redirects() {
     return [

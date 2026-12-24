@@ -107,3 +107,10 @@ This is a public website. Keep Orbit to headlines: do **not** publish the sessio
 - APKs live in `public/downloads/apps/` on this computer only. They are git-ignored because they are too large. When the site goes live, host them elsewhere and set `NEXT_PUBLIC_APK_BASE_URL` to that folder's address. Without the file or the address, the download button is hidden.
 - For a new app version, replace the APK and update its version, size and SHA-256 in `productPages.ts`.
 - Photos in `public/generated/` appear on their page as soon as the file exists.
+
+## Hosting
+
+- `npm run deploy` builds the site and puts it on Cloudflare Workers (settings in `wrangler.jsonc` and `open-next.config.ts`).
+- `.env.production` holds the public site address and the address of the APK downloads (a GitHub release). When the site moves to anvaddya.com, change `NEXT_PUBLIC_SITE_URL` and deploy again.
+- The enquiry form needs three secrets: `npx wrangler secret put RESEND_API_KEY`, `ENQUIRY_TO_EMAIL` and `ENQUIRY_FROM_EMAIL`.
+- The Orbit One login address is `cta.login` in `src/content/site.ts`.
