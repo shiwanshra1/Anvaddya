@@ -6,19 +6,33 @@ import { TechnologyDomainsSection } from "@/components/domains/TechnologyDomains
 import { SectionHeader } from "@/components/layouts/Motion";
 import { MentorNetworkShowcase } from "@/components/mentors/MentorNetworkShowcase";
 import { orbitAudiences, orbitBenefits, orbitFacts } from "@/content/orbit";
+import { JsonLd } from "@/components/JsonLd";
 import { cta, orbitBrochure, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { generatedPhoto } from "@/lib/publicFiles";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Anvaddya Orbit | Applied STEM & Innovation for Schools",
-  description: site.programmeDescription,
+  title: "STEM, Robotics and AI Programme for Schools | Anvaddya Orbit",
+  description: "Anvaddya Orbit is a STEM, robotics and AI programme for Classes 1 to 12. Our facilitators run it on your campus, two hours a week, in co-curricular time.",
   path: "/orbit",
 });
 
 export default function OrbitPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": `${site.url}/orbit#service`,
+          name: site.programme,
+          serviceType: "STEM, robotics and AI programme for schools",
+          description: site.programmeDescription,
+          url: `${site.url}/orbit`,
+          provider: { "@id": `${site.url}/#organization` },
+          audience: { "@type": "EducationalAudience", educationalRole: "school", audienceType: "Schools, Classes 1 to 12" },
+        }}
+      />
       <HeroSection photo={generatedPhoto("00-orbit-main") ?? "/domains/3d-fabrication.jpg"} />
 
       <Section tone="dark" labelledBy="orbit-benefits-title">

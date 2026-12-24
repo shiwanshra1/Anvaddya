@@ -15,7 +15,7 @@ const contactSteps = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Anvaddya",
+  title: "Contact Anvaddya | School Partnerships and Projects",
   description:
     "Talk to Anvaddya about a school partnership, a business solution, a product demo or becoming a mentor.",
   path: "/contact",

@@ -12,9 +12,9 @@ import { cta } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Frequently Asked Questions | Anvaddya Orbit",
+  title: "School STEM Programme Questions Answered | Anvaddya Orbit",
   description:
-    "Answers to common questions about Anvaddya Orbit, and how schools can explore a partnership.",
+    "Which classes can join, who teaches, how much time it takes and how it sits beside the CBSE AI curriculum. Straight answers about Anvaddya Orbit.",
   path: "/orbit/faq",
 });
 
@@ -36,8 +36,8 @@ export default function FaqPage() {
       {/* HERO — UNIFIED ARCHITECTURAL BLUEPRINT SHELL */}
       <SubpageHero
         crumbs={[{ label: "FAQ", href: "/orbit/faq" }]}
-        railIndex={3}
-        railTotal={3}
+        railIndex={4}
+        railTotal={4}
         eyebrow="FAQ · Common Questions & Clarifications"
         title={
           <>

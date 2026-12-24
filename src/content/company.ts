@@ -6,6 +6,8 @@ export type Product = {
   slug: ProductSlug;
   name: string;
   kind: string;
+  /** Title shown in search results. */
+  searchTitle: string;
   platform: string;
   headline: string;
   accent: string;
@@ -21,6 +23,7 @@ export const products: Product[] = [
     slug: "farms",
     name: "Anvaddya Farms",
     kind: "Agriculture",
+    searchTitle: "Farming App for Indian Farmers in Hindi | Anvaddya Farms",
     platform: "Android app · Hindi and English",
     headline: "From choosing a crop to",
     accent: "selling it",
@@ -42,6 +45,7 @@ export const products: Product[] = [
     slug: "one",
     name: "Anvaddya One",
     kind: "Learning platform",
+    searchTitle: "Learning Platform for School STEM Programmes | Anvaddya One",
     platform: "Android app and website",
     headline: "One place for the",
     accent: "whole programme",
@@ -63,6 +67,7 @@ export const products: Product[] = [
     slug: "atithiflow",
     name: "AtithiFlow",
     kind: "Hospitality CRM",
+    searchTitle: "Banquet Hall and Marriage Hall CRM | AtithiFlow by Anvaddya",
     platform: "Android app · Hindi and English",
     headline: "Every enquiry, event and",
     accent: "plate in order",

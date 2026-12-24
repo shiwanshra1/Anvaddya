@@ -2,6 +2,30 @@ export type Faq = { q: string; a: string };
 
 export const faqs: Faq[] = [
   {
+    q: "What is Anvaddya Orbit?",
+    a: "Anvaddya Orbit is a STEM, robotics and AI programme for schools, for Classes 1 to 12. Facilitators from Anvaddya, a technology company based in Greater Noida, run it on the school campus.",
+  },
+  {
+    q: "How much school time does Orbit take?",
+    a: "Two hours a week, in co-curricular time. The school's timetable, syllabus and exams stay as they are.",
+  },
+  {
+    q: "Who runs the sessions?",
+    a: "Our facilitators run them, working beside your teachers. Working professionals also meet students through the year.",
+  },
+  {
+    q: "What do students learn about?",
+    a: "Areas such as AI, robotics, smart systems, drones and 3D design, together with life skills such as money, speaking and teamwork.",
+  },
+  {
+    q: "Does Orbit replace the CBSE AI curriculum for Classes 3 to 8?",
+    a: "No. CBSE's Computational Thinking and AI curriculum is part of what the school teaches. Orbit runs beside it in co-curricular time and gives students more hands-on practice.",
+  },
+  {
+    q: "Can we see Orbit before we decide?",
+    a: "Yes. We run a session with your own students while you watch, and then agree goals, timing and dates with you in writing.",
+  },
+  {
     q: "Is Orbit a coding programme?",
     a: "No. Coding is one part of a wider programme that also covers making, design and life skills.",
   },

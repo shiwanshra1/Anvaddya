@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { generatedPhoto } from "@/lib/publicFiles";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI and Technology Solutions | Anvaddya",
+  title: "AI, Automation and Software Solutions for Business | Anvaddya",
   description: "AI, automation, data, IoT and cloud systems for agriculture, retail, education, healthcare, food and beverages, and drone technology.",
   path: "/solutions",
 });

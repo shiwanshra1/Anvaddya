@@ -61,7 +61,7 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
               >
                 <span className="flex items-start gap-4">
                   <span className="mt-1 font-mono text-xs font-bold text-[#F45A0A] tabular-nums">
-                    0{i + 1}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <span
                     className={`text-lg sm:text-xl font-bold tracking-tight transition-colors ${

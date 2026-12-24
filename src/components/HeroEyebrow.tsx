@@ -6,7 +6,7 @@ export function HeroEyebrow({ className = "" }: { className?: string }) {
 
       {/* Eyebrow Label */}
       <span className="text-xs sm:text-[13px] font-semibold tracking-wider uppercase text-[#F45A0A]">
-        School Innovation Ecosystem
+        STEM, Robotics and AI for Schools
       </span>
 
       {/* Delicate horizontal rule */}
@@ -14,7 +14,7 @@ export function HeroEyebrow({ className = "" }: { className?: string }) {
 
       {/* Concrete Curriculum Grade Band */}
       <span className="text-xs font-medium text-[#6A625C]">
-        Classes 1 to 12 · Applied STEM Framework
+        Classes 1 to 12 · On your campus
       </span>
     </div>
   );

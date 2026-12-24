@@ -10,7 +10,7 @@ import { cta, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Anvaddya",
+  title: "About Anvaddya | AI and STEM Education, Greater Noida",
   description: "Anvaddya is an AI and technology solutions company in Greater Noida, with an applied STEM programme for schools.",
   path: "/about",
 });

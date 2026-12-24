@@ -5,7 +5,7 @@ import { SubpageHero } from "@/components/layouts/SubpageHero";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Products | Anvaddya",
+  title: "Farming App, School Platform and Banquet CRM | Anvaddya",
   description: "Anvaddya Farms for farmers, Anvaddya One for schools and AtithiFlow for banquets, cafes and hotels.",
   path: "/products",
 });

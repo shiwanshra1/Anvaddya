@@ -8,8 +8,8 @@ import { cta, orbitBrochure } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "School Partnerships | Anvaddya Orbit",
-  description: "Bring Anvaddya Orbit to your school. It runs on campus in co-curricular time, and your teachers, timetable and exams stay as they are.",
+  title: "Bring STEM, Robotics and AI to Your School | Anvaddya Orbit",
+  description: "Add STEM, robotics and AI without changing your timetable, teachers or exams. See a live session with your own students before you decide.",
   path: "/orbit/for-schools",
 });
 
@@ -19,7 +19,7 @@ export default function ForSchoolsPage() {
       <SubpageHero
         crumbs={[{ label: "For Schools", href: "/orbit/for-schools" }]}
         railIndex={2}
-        railTotal={3}
+        railTotal={4}
         eyebrow="For schools"
         title={<>Orbit fits around <Accent>your school</Accent></>}
         intro="Our facilitators run Orbit on your campus for two hours a week. Your teachers, timetable, syllabus and exams stay as they are."

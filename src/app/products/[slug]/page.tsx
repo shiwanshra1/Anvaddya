@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Check, Download, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ClosingCta, Accent, PillLink } from "@/components/company/ui";
+import { JsonLd } from "@/components/JsonLd";
+import { site } from "@/content/site";
 import { products } from "@/content/company";
 import { productPages } from "@/content/productPages";
 import { appDownload, generatedPhoto } from "@/lib/publicFiles";
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMetadata({ title: `${p.name} | ${p.kind} | Anvaddya`, description: p.summary, path: `/products/${p.slug}` });
+  return pageMetadata({ title: p.searchTitle, description: p.summary, path: `/products/${p.slug}` });
 }
 
 const Wrap = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
@@ -48,6 +50,20 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div style={theme} className="bg-[#FCFBF8] text-[#2B1810]">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: p.name,
+          description: p.summary,
+          applicationCategory: p.slug === "one" ? "EducationalApplication" : "BusinessApplication",
+          operatingSystem: "Android",
+          url: `${site.url}/products/${p.slug}`,
+          image: `${site.url}/apps/${p.slug}/icon.webp`,
+          featureList: p.features.map((f) => f.title),
+          publisher: { "@id": `${site.url}/#organization` },
+        }}
+      />
       <Wrap className="py-5">
         <Breadcrumbs trail={[{ label: "Products", href: "/products" }, { label: p.name, href: `/products/${p.slug}` }]} />
       </Wrap>

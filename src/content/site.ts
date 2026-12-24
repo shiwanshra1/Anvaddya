@@ -3,7 +3,7 @@ export const site = {
   company: "Anvaddya",
   tagline: "AI, technology and education, built to be used.",
   description:
-    "Anvaddya is an AI and technology solutions company. We run Anvaddya Orbit, an applied STEM programme for schools, and build software for farms, schools and hospitality.",
+    "Anvaddya is an AI and technology solutions company. We run Anvaddya Orbit, a STEM, robotics and AI programme for schools, and build software for farms and hospitality.",
   programmeDescription:
     "Anvaddya Orbit helps schools bring applied STEM, robotics, IoT, AI, research, and real-world problem-solving into a connected student learning journey.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.anvaddya.com").replace(/\/$/, ""),
@@ -41,6 +41,7 @@ export const navigation: NavItem[] = [
     children: [
       { label: "Anvaddya Orbit", href: "/orbit", description: "Our applied STEM programme for schools" },
       { label: "For Schools", href: "/orbit/for-schools", description: "How Orbit fits around your school" },
+      { label: "Choosing a STEM Partner", href: "/orbit/choosing-a-stem-partner", description: "A guide for principals and school directors" },
       { label: "FAQ", href: "/orbit/faq", description: "Common questions from schools and parents" },
       { label: "Log in to Orbit One", href: orbitOneLogin, description: "For schools, parents and students already with us" },
     ],
@@ -66,6 +67,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Anvaddya Orbit", href: "/orbit" },
       { label: "For Schools", href: "/orbit/for-schools" },
+      { label: "Choosing a STEM Partner", href: "/orbit/choosing-a-stem-partner" },
       { label: "FAQ", href: "/orbit/faq" },
     ],
   },

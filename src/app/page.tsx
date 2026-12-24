@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { photoOr } from "@/lib/publicFiles";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Anvaddya | AI, Technology and Education",
+  title: "Anvaddya | STEM Education and AI Technology Company",
   description: site.description,
   path: "/",
 });

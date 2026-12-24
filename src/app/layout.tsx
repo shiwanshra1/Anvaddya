@@ -27,7 +27,7 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Anvaddya | AI, Technology and Education",
+    default: "Anvaddya | STEM Education and AI Technology Company",
     template: "%s | Anvaddya",
   },
   description: site.description,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: site.company,
     type: "website",
     locale: "en_IN",
-    title: "Anvaddya | AI, Technology and Education",
+    title: "Anvaddya | STEM Education and AI Technology Company",
     description: site.description,
     url: "/",
   },
@@ -79,7 +79,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 "@id": `${site.url}/#organization`,
                 name: site.company,
                 url: site.url,
+                description: site.description,
                 email: site.contact.email,
+                contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.contact.email, url: `${site.url}/contact` },
+                knowsAbout: ["STEM education", "Robotics for schools", "Artificial intelligence education", "IoT", "Drones", "3D design and fabrication", "Business software and automation"],
                 logo: `${site.url}/logo-flame.png`,
                 address: {
                   "@type": "PostalAddress",

@@ -10,6 +10,7 @@ export type PageKey =
   | "resources"
   | "about"
   | "forSchools"
+  | "guide"
   | "faq"
   | "contact"
   | "privacy"
@@ -32,6 +33,12 @@ export const pages: Record<PageKey, PageInfo> = {
     href: "/orbit/for-schools",
     summary: "How Orbit fits around your school.",
     icon: "cap",
+  },
+  guide: {
+    title: "Choosing a STEM Partner",
+    href: "/orbit/choosing-a-stem-partner",
+    summary: "What to ask before you pick a STEM, robotics and AI provider.",
+    icon: "logic",
   },
   faq: {
     title: "FAQ",
@@ -61,5 +68,6 @@ export const pages: Record<PageKey, PageInfo> = {
 
 /** "Keep exploring" links shown near the end of each page. */
 export const related: Partial<Record<PageKey, PageKey[]>> = {
-  faq: ["orbit", "forSchools", "resources"],
+  faq: ["orbit", "forSchools", "guide"],
+  guide: ["orbit", "forSchools", "faq"],
 };
