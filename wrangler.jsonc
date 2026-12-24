@@ -10,6 +10,11 @@
     { "pattern": "www.anvaddya.com", "custom_domain": true }
   ],
   "workers_dev": true,
+  // RESEND_API_KEY is a secret and never goes in this file: npx wrangler secret put RESEND_API_KEY
+  "vars": {
+    "ENQUIRY_TO_EMAIL": "contact@anvaddya.com",
+    "ENQUIRY_FROM_EMAIL": "Anvaddya Website <enquiries@anvaddya.com>"
+  },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true }
 }
