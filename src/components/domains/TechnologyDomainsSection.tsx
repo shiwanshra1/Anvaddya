@@ -2,15 +2,12 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import gsap from "gsap";
-import { TECHNOLOGY_DOMAINS, type TechnologyDomain } from "@/content/domainsData";
+import { TECHNOLOGY_DOMAINS } from "@/content/domainsData";
 import { TechnologyDomainsIntro } from "./TechnologyDomainsIntro";
 import { TechnologyCarousel } from "./TechnologyCarousel";
-import { DomainDetailModal } from "./DomainDetailModal";
-import { ImpactStatistics } from "./ImpactStatistics";
 
 export function TechnologyDomainsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedDomain, setSelectedDomain] = useState<TechnologyDomain | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   const canPrev = currentIndex > 0;
@@ -104,22 +101,12 @@ export function TechnologyDomainsSection() {
               domains={TECHNOLOGY_DOMAINS}
               currentIndex={currentIndex}
               onIndexChange={setCurrentIndex}
-              onOpenModal={setSelectedDomain}
             />
           </div>
         </div>
 
-        {/* ================================================================ */}
-        {/* PART B: IMPACT STATISTICS (Fine Divider + 5 Metrics + Scroll)    */}
-        {/* ================================================================ */}
-        <ImpactStatistics />
       </div>
 
-      {/* Interactive Detail Modal for Selected Domain */}
-      <DomainDetailModal
-        domain={selectedDomain}
-        onClose={() => setSelectedDomain(null)}
-      />
     </section>
   );
 }

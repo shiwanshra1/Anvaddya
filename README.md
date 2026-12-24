@@ -1,6 +1,6 @@
-# Anvaddya Orbit - Website
+# Anvaddya website
 
-Public-facing programme website for **Anvaddya Orbit**, a school-embedded applied STEM and innovation programme by Anvaddya.
+Company website for **Anvaddya**: Education (Anvaddya Orbit), Solutions, and Products (Anvaddya Farms, Anvaddya One, AtithiFlow).
 
 Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript. All pages are pre-rendered as static HTML; the only server code is the enquiry endpoint, which sends email through [Resend](https://resend.com).
 
@@ -51,14 +51,16 @@ Copy lives in structured data files, separate from layout:
 | File | Content |
 |---|---|
 | `src/content/site.ts` | Brand names, contact details, navigation, footer links, CTAs |
-| `src/content/pages.ts` | Page registry — drives home cards, "Keep exploring" links, the 404 page and `sitemap.xml` |
-| `src/content/journey.ts` | The seven curriculum stages and middle-school highlights |
-| `src/content/tracks.ts` | Five technology tracks and six domains, with illustrative project ideas |
-| `src/content/learning.ts` | See-the-Science, the FORGE loop, supporting methods |
-| `src/content/outcomes.ts` | Portfolio contents, competencies, graduate profile |
-| `src/content/schools.ts` | Challenges, partnership details, academic priorities, ecosystem |
-| `src/content/events.ts` | Signature events and masterclass fields |
+| `src/content/pages.ts` | Page registry: drives the 404 page and `sitemap.xml` |
+| `src/content/company.ts` | Products, principles and the list of downloads |
+| `src/content/solutions.ts` | Capabilities, industries and the project process |
+| `src/content/orbit.ts` | Everything public about Orbit (headlines only) |
 | `src/content/faqs.ts` | FAQ questions and answers |
+| `src/lib/enquiry.ts` | The four enquiry types: school, business, product demo, mentor |
+
+## Brochures
+
+`npm run brochures` rebuilds the PDFs in `public/downloads` and their cover images. It reads the same content files as the site, so edit the copy there and run it again. It needs Google Chrome (set `CHROME_PATH` if it is not in the usual place), Poppler, and internet access for the font.
 
 ## Design
 
@@ -68,22 +70,21 @@ Copy lives in structured data files, separate from layout:
 
 ## Content guardrails
 
-This is a public website. Do **not** add pricing, revenue, costs, margins, financial projections, target school names, invented testimonials, partner logos, statistics, accreditations or admission/career guarantees. Project examples are labelled *illustrative* until real, approved student work is available.
+This is a public website. Keep Orbit to headlines: do **not** publish the session method, sample challenges, the class-by-class plan, scoring or staffing. Do **not** add pricing, revenue, costs, margins, financial projections, target school names, invented testimonials, unverified statistics, accreditations or admission/career guarantees.
 
 ## Site structure
 
 ```
 /                         Home
-├── /programme            The Programme
-├── /curriculum           Classes 1–12 Curriculum
-├── /technology-and-domains
-├── /how-we-learn
-├── /student-outcomes
-├── /stream-choice
-├── /for-schools
-├── /events
-├── /faq
-├── /contact              Partner With Us (enquiry form)
+├── /orbit                Education: Anvaddya Orbit
+│   ├── /for-schools
+│   └── /faq
+├── /solutions
+├── /products
+│   └── /farms, /one, /atithiflow
+├── /resources            Brochure downloads
+├── /about
+├── /contact              Enquiry form
 ├── /privacy              Privacy Policy (incl. cookies, /privacy#cookies)
 ├── /terms                Terms of Use
 └── (404)                 Custom not-found page
@@ -99,3 +100,10 @@ This is a public website. Do **not** add pricing, revenue, costs, margins, finan
 - **Brand assets:** an approved logo (a placeholder mark is in `src/components/Logo.tsx`, `src/app/icon.svg`, `src/app/favicon.ico` and `src/app/apple-icon.tsx`).
 - **Photography:** approved photos of real sessions/events, if they should appear.
 - **Optional:** phone number, social profiles, and a GA4 measurement ID.
+
+## Product pages, app files and studio images
+
+- Text, colours, screens and app versions for `/products/*`: `src/content/productPages.ts`.
+- APKs live in `public/downloads/apps/` on this computer only. They are git-ignored because they are too large. When the site goes live, host them elsewhere and set `NEXT_PUBLIC_APK_BASE_URL` to that folder's address. Without the file or the address, the download button is hidden.
+- For a new app version, replace the APK and update its version, size and SHA-256 in `productPages.ts`.
+- Photos in `public/generated/` appear on their page as soon as the file exists.

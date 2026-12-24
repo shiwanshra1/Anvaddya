@@ -3,7 +3,7 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "Is Orbit a coding programme?",
-    a: "No. Coding is one tool within a wider applied-learning journey that includes physical making, robotics, IoT, AI and data, design, systems thinking, and research.",
+    a: "No. Coding is one part of a wider programme that also covers making, design and life skills.",
   },
   {
     q: "Do students need prior coding experience?",
@@ -19,7 +19,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How is student progress evaluated?",
-    a: "Progress is documented through project artefacts, practical demonstrations, presentations, reflection, and competency-based review rather than relying only on written tests.",
+    a: "Through the work students do and present, not only written tests. We share the details with partner schools.",
   },
   {
     q: "Does Orbit guarantee university admission or a particular career outcome?",

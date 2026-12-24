@@ -6,7 +6,7 @@ import type { Faq } from "@/content/faqs";
 import { Plus } from "lucide-react";
 
 /**
- * FORGE ANIM-ACC-01 + ANIM-CRD-04: Smooth Accordion Expand/Collapse with Plus morph
+ * ANIM-ACC-01 + ANIM-CRD-04: Smooth Accordion Expand/Collapse with Plus morph
  * and staggered entrance cascade.
  */
 export function FaqAccordion({ faqs }: { faqs: Faq[] }) {

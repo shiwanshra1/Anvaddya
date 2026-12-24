@@ -36,13 +36,6 @@ export const COMPANY_MENTORS: MentorCompany[] = [
     category: "Creative & Cloud Software",
   },
   {
-    id: "google",
-    name: "Google",
-    logo: "/logos/companies/google.svg",
-    alt: "Google logo",
-    category: "Cloud & AI Research",
-  },
-  {
     id: "vivo",
     name: "Vivo",
     logo: "/logos/companies/vivo.svg",

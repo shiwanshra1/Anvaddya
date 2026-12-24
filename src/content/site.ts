@@ -1,9 +1,10 @@
 export const site = {
   programme: "Anvaddya Orbit",
   company: "Anvaddya",
-  legalName: "Anvaddya Education Pvt. Ltd.",
-  tagline: "From Curiosity to Capability. From Capability to Evidence.",
+  tagline: "AI, technology and education, built to be used.",
   description:
+    "Anvaddya is an AI and technology solutions company. We run Anvaddya Orbit, an applied STEM programme for schools, and build software for farms, schools and hospitality.",
+  programmeDescription:
     "Anvaddya Orbit helps schools bring applied STEM, robotics, IoT, AI, research, and real-world problem-solving into a connected student learning journey.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.anvaddya.com").replace(/\/$/, ""),
   contact: {
@@ -13,57 +14,71 @@ export const site = {
 } as const;
 
 export const cta = {
-  primary: { label: "Discuss a School Partnership", href: "/contact" },
-  programme: { label: "Explore the Programme", href: "/programme" },
-  journey: { label: "See the Learning Journey", href: "/curriculum" },
-  domains: { label: "Discover the Domains", href: "/technology-and-domains" },
+  /** School enquiries: used across the Orbit pages. */
+  primary: { label: "Discuss a School Partnership", href: "/contact?type=school" },
+  /** Company-wide: used in the navigation bar and on company pages. */
+  company: { label: "Talk to Us", href: "/contact" },
+  business: { label: "Discuss a Project", href: "/contact?type=business" },
+  mentor: { label: "Become a Mentor", href: "/contact?type=mentor" },
+  programme: { label: "Explore Orbit", href: "/orbit" },
+  schools: { label: "Orbit for Schools", href: "/orbit/for-schools" },
 } as const;
+
+export const orbitBrochure = "/downloads/anvaddya-orbit-brochure.pdf";
 
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
-/** Primary navigation. Every page from the brief is reachable; related pages are grouped. */
+/** The one list behind the navigation bar, both menus and search. */
 export const navigation: NavItem[] = [
   {
-    label: "Programme",
-    href: "/programme",
+    label: "Education",
+    href: "/orbit",
     children: [
-      { label: "The Programme", href: "/programme", description: "A year-round, school-embedded learning layer" },
-      { label: "Curriculum", href: "/curriculum", description: "The Classes 1–12 journey, stage by stage" },
-      { label: "How We Learn", href: "/how-we-learn", description: "See-the-Science and the FORGE loop" },
-      { label: "Stream Choice & Pathways", href: "/stream-choice", description: "Using evidence to reflect on choices" },
+      { label: "Anvaddya Orbit", href: "/orbit", description: "Our applied STEM programme for schools" },
+      { label: "For Schools", href: "/orbit/for-schools", description: "How Orbit fits around your school" },
+      { label: "FAQ", href: "/orbit/faq", description: "Common questions from schools and parents" },
     ],
   },
-  { label: "Technology & Domains", href: "/technology-and-domains" },
-  { label: "Student Outcomes", href: "/student-outcomes" },
-  { label: "For Schools", href: "/for-schools" },
-  { label: "Events", href: "/events" },
+  { label: "Solutions", href: "/solutions", description: "AI, automation, data, IoT and cloud for six industries" },
+  {
+    label: "Products",
+    href: "/products",
+    children: [
+      { label: "All Products", href: "/products", description: "Everything we build, in one place" },
+      { label: "Anvaddya Farms", href: "/products/farms", description: "Farm planning and daily care for Indian farmers" },
+      { label: "Anvaddya One", href: "/products/one", description: "The learning platform behind Orbit" },
+      { label: "AtithiFlow", href: "/products/atithiflow", description: "CRM for banquets, cafes and hotels" },
+    ],
+  },
+  { label: "Resources", href: "/resources", description: "Brochures and the full catalogue to download" },
+  { label: "About", href: "/about", description: "Who we are and how we work" },
 ];
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
-    title: "Programme",
+    title: "Education",
     links: [
-      { label: "The Programme", href: "/programme" },
-      { label: "Curriculum", href: "/curriculum" },
-      { label: "Technology & Domains", href: "/technology-and-domains" },
-      { label: "How We Learn", href: "/how-we-learn" },
+      { label: "Anvaddya Orbit", href: "/orbit" },
+      { label: "For Schools", href: "/orbit/for-schools" },
+      { label: "FAQ", href: "/orbit/faq" },
     ],
   },
   {
-    title: "Students & Schools",
+    title: "Technology",
     links: [
-      { label: "Student Outcomes", href: "/student-outcomes" },
-      { label: "Stream Choice & Pathways", href: "/stream-choice" },
-      { label: "For Schools", href: "/for-schools" },
-      { label: "Events & Experiences", href: "/events" },
+      { label: "Solutions", href: "/solutions" },
+      { label: "Anvaddya Farms", href: "/products/farms" },
+      { label: "Anvaddya One", href: "/products/one" },
+      { label: "AtithiFlow", href: "/products/atithiflow" },
     ],
   },
   {
-    title: "Connect",
+    title: "Company",
     links: [
-      { label: "Partner With Us", href: "/contact" },
-      { label: "Frequently Asked Questions", href: "/faq" },
+      { label: "About", href: "/about" },
+      { label: "Brochures", href: "/resources" },
+      { label: "Contact", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Cookie Policy", href: "/privacy#cookies" },
       { label: "Terms of Use", href: "/terms" },

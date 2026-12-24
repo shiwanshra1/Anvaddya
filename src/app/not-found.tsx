@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { Accent } from "@/components/Section";
-import { explorePages, pages } from "@/content/pages";
+import { pages } from "@/content/pages";
 
 export const metadata: Metadata = {
-  title: { absolute: "Page not found | Anvaddya Orbit" },
+  title: { absolute: "Page not found | Anvaddya" },
   robots: { index: false, follow: true },
 };
 
@@ -24,13 +24,13 @@ export default function NotFound() {
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/">Back to home</ButtonLink>
           <ButtonLink href="/contact" variant="secondary">
-            Partner With Us
+            Contact us
           </ButtonLink>
         </div>
 
         <h2 className="mt-16 text-xs font-bold uppercase tracking-[0.18em] text-ink">Popular pages</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {explorePages.map((k) => {
+          {(["orbit", "solutions", "products", "resources", "about", "forSchools", "faq"] as const).map((k) => {
             const p = pages[k];
             return (
               <li key={k}>

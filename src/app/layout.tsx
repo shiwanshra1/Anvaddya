@@ -27,16 +27,16 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Anvaddya Orbit | Applied STEM & Innovation for Schools",
-    template: "%s | Anvaddya Orbit",
+    default: "Anvaddya | AI, Technology and Education",
+    template: "%s | Anvaddya",
   },
   description: site.description,
-  applicationName: site.programme,
+  applicationName: site.company,
   openGraph: {
-    siteName: site.programme,
+    siteName: site.company,
     type: "website",
     locale: "en_IN",
-    title: "Anvaddya Orbit | Applied STEM & Innovation for Schools",
+    title: "Anvaddya | AI, Technology and Education",
     description: site.description,
     url: "/",
   },
@@ -78,7 +78,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 "@type": "Organization",
                 "@id": `${site.url}/#organization`,
                 name: site.company,
-                legalName: site.legalName,
                 url: site.url,
                 email: site.contact.email,
                 logo: `${site.url}/logo-flame.png`,
@@ -92,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {
                 "@type": "WebSite",
                 "@id": `${site.url}/#website`,
-                name: site.programme,
+                name: site.company,
                 url: site.url,
                 inLanguage: "en-IN",
                 publisher: { "@id": `${site.url}/#organization` },

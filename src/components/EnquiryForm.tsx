@@ -4,7 +4,18 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CheckCircle2, AlertCircle, ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
-import { classGroups, limits, normalise, roles, validate, type EnquiryErrors } from "@/lib/enquiry";
+import {
+  classGroups,
+  enquiryType,
+  enquiryTypes,
+  limits,
+  normalise,
+  productChoices,
+  roles,
+  validate,
+  type EnquiryErrors,
+  type EnquiryType,
+} from "@/lib/enquiry";
 import { Icon } from "./Icon";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -49,15 +60,30 @@ function Field({
   );
 }
 
+const messageHints: Record<EnquiryType, string> = {
+  school: "For example: the classes you have in mind, existing lab spaces, or timing.",
+  business: "For example: the problem you want solved, who will use it, and when you need it.",
+  demo: "For example: the size of your team or venue, and what you use today.",
+  mentor: "For example: your field, the topics you could teach, and how often you are free.",
+};
+
 export function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [message, setMessage] = useState("");
+  const [type, setType] = useState<EnquiryType>("school");
+  const [product, setProduct] = useState("");
+  const isSchool = type === "school";
   const startedAt = useRef<number>(0);
   const statusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     startedAt.current = Date.now();
+    // Links such as /contact?type=demo&product=AtithiFlow open the right version of the form.
+    const query = new URLSearchParams(window.location.search);
+    const wanted = enquiryType(query.get("type") ?? "");
+    if (wanted) setType(wanted.value);
+    setProduct(query.get("product") ?? "");
   }, []);
 
   const describedBy = (id: keyof EnquiryErrors, hint = false) =>
@@ -70,6 +96,8 @@ export function EnquiryForm() {
     const form = e.currentTarget;
     const fd = new FormData(form);
     const payload = {
+      type,
+      product: fd.get("product"),
       name: fd.get("name"),
       email: fd.get("email"),
       phone: fd.get("phone"),
@@ -135,7 +163,7 @@ export function EnquiryForm() {
           Thank you — we&apos;ve received your enquiry.
         </h2>
         <p className="mx-auto mt-4 max-w-md text-base text-[#6A625C] leading-relaxed">
-          The Anvaddya team will follow up by email to discuss programme fit, scheduling, and next steps.
+          The Anvaddya team will follow up by email to talk through the next steps.
         </p>
         <button
           type="button"
@@ -160,12 +188,59 @@ export function EnquiryForm() {
     >
       <div className="flex items-center justify-between pb-6 border-b border-[#E9D8C0/45]">
         <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#6A625C]">
-          PARTNERSHIP ENQUIRY FORM
+          ENQUIRY FORM
         </span>
         <p id="form-required-note" className="text-xs text-[#6A625C]">
           Fields with <span className="text-[#F45A0A]">*</span> are required.
         </p>
       </div>
+
+      <fieldset className="mt-6">
+        <legend className="text-sm font-semibold text-[#2B1810]">What is this about?</legend>
+        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+          {enquiryTypes.map((t) => (
+            <label key={t.value} className="cursor-pointer">
+              <input
+                type="radio"
+                name="type"
+                value={t.value}
+                checked={type === t.value}
+                onChange={() => {
+                  setType(t.value);
+                  setErrors({});
+                }}
+                className="peer sr-only"
+              />
+              <span className="flex min-h-12 items-center rounded-xl border border-[#2B1810]/15 bg-[#FCFBF8] px-4 py-2.5 text-sm font-semibold text-[#2B1810] transition-colors hover:border-[#F45A0A] peer-checked:border-[#F45A0A] peer-checked:bg-[#F45A0A]/10 peer-focus-visible:ring-2 peer-focus-visible:ring-[#F45A0A]">
+                {t.label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {type === "demo" ? (
+        <div className="mt-6">
+          <Field id="product" label="Product" error={errors.product}>
+            <select
+              id="product"
+              name="product"
+              value={product}
+              onChange={(e) => setProduct(e.target.value)}
+              aria-invalid={!!errors.product}
+              aria-describedby={describedBy("product")}
+              className={cls("product")}
+            >
+              <option value="">Select a product</option>
+              {productChoices.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+      ) : null}
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Name" error={errors.name}>
@@ -181,7 +256,7 @@ export function EnquiryForm() {
             placeholder="Your full name"
           />
         </Field>
-        <Field id="email" label="Work email" error={errors.email}>
+        <Field id="email" label="Email" error={errors.email}>
           <input
             id="email"
             name="email"
@@ -192,7 +267,7 @@ export function EnquiryForm() {
             aria-invalid={!!errors.email}
             aria-describedby={describedBy("email")}
             className={cls("email")}
-            placeholder="name@school.edu"
+            placeholder="name@example.com"
           />
         </Field>
         <Field id="phone" label="Phone number" optional error={errors.phone}>
@@ -209,6 +284,7 @@ export function EnquiryForm() {
             placeholder="+91"
           />
         </Field>
+        {isSchool ? (
         <Field id="role" label="Role" error={errors.role}>
           <div className="relative">
             <select
@@ -234,8 +310,9 @@ export function EnquiryForm() {
             />
           </div>
         </Field>
+        ) : null}
         <div className="sm:col-span-2">
-          <Field id="school" label="School / institution name" error={errors.school}>
+          <Field id="school" label={enquiryType(type)!.organisation} error={errors.school}>
             <input
               id="school"
               name="school"
@@ -245,7 +322,7 @@ export function EnquiryForm() {
               aria-invalid={!!errors.school}
               aria-describedby={describedBy("school")}
               className={cls("school")}
-              placeholder="Name of your institution"
+              placeholder="Full name"
             />
           </Field>
         </div>
@@ -262,7 +339,7 @@ export function EnquiryForm() {
             placeholder="City"
           />
         </Field>
-        <Field id="state" label="State" error={errors.state}>
+        <Field id="state" label="State" optional={!isSchool} error={errors.state}>
           <input
             id="state"
             name="state"
@@ -277,6 +354,7 @@ export function EnquiryForm() {
         </Field>
       </div>
 
+      {isSchool ? (
       <fieldset className="mt-6" aria-describedby={errors.classes ? "classes-error" : undefined}>
         <legend className="text-sm font-semibold text-[#2B1810]">
           Student age groups or classes of interest <span className="text-[#F45A0A]">*</span>
@@ -298,14 +376,15 @@ export function EnquiryForm() {
           </p>
         ) : null}
       </fieldset>
+      ) : null}
 
       <div className="mt-6">
         <Field
           id="message"
-          label="Message / areas of interest"
+          label="Message"
           optional
           error={errors.message}
-          hint="For example: the classes you have in mind, existing lab spaces, or timing."
+          hint={messageHints[type]}
         >
           <textarea
             id="message"
@@ -315,7 +394,7 @@ export function EnquiryForm() {
             aria-invalid={!!errors.message}
             aria-describedby={describedBy("message", true)}
             className={cls("message")}
-            placeholder="Tell us about your campus goals or specific curriculum requirements..."
+            placeholder="Tell us a little more..."
           />
         </Field>
       </div>

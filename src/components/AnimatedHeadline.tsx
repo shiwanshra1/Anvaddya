@@ -6,7 +6,7 @@ export function AnimatedHeadline({ className = "" }: { className?: string }) {
       {/* Line 1 */}
       <span className="block overflow-hidden">
         <span className="hero-headline-line block translate-y-0 opacity-100 will-change-transform">
-          Real learning for a
+          Real learning for a
         </span>
       </span>
 

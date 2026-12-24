@@ -113,7 +113,7 @@ export function InstitutionMentorsSection() {
 
           {/* Minimalist Interactive CTA */}
           <Link
-            href="/for-schools"
+            href="/orbit/for-schools"
             className="group mt-6 sm:mt-8 inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#2B1810] hover:text-[#F45A0A] transition-colors duration-200"
           >
             <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#F45A0A] text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:translate-x-0.5">

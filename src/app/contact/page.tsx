@@ -3,24 +3,29 @@ import Link from "next/link";
 import { Mail, MapPin, ArrowRight, HelpCircle } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { SectionHeader } from "@/components/forge/ForgeMotion";
-import { ColorInvertStepGrid, type StepProcessItem } from "@/components/forge/ForgeCardLayouts";
-import { partnershipSteps } from "@/content/schools";
+import { SectionHeader } from "@/components/layouts/Motion";
+import { ColorInvertStepGrid, type StepProcessItem } from "@/components/layouts/CardLayouts";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
+const contactSteps = [
+  { title: "Tell us the need", body: "Send the form with a few lines about your school, organisation or idea." },
+  { title: "Talk it through", body: "We reply by email and arrange a conversation about fit, timing and scope." },
+  { title: "Agree a plan", body: "You get a written plan with what we will do, when, and what it needs from you." },
+];
+
 export const metadata: Metadata = pageMetadata({
-  title: "Partner With Anvaddya Orbit",
+  title: "Contact Anvaddya",
   description:
-    "Tell us about your school and what you would like to explore. The Anvaddya team will follow up to discuss programme fit, scheduling, and next steps.",
+    "Talk to Anvaddya about a school partnership, a business solution, a product demo or becoming a mentor.",
   path: "/contact",
 });
 
 export default function ContactPage() {
-  const nextSteps: StepProcessItem[] = partnershipSteps.map((s) => ({
+  const nextSteps: StepProcessItem[] = contactSteps.map((s) => ({
     title: s.title,
     body: s.body,
-    tag: "Onboarding",
+    tag: "Next",
   }));
 
   return (
@@ -65,7 +70,7 @@ export default function ContactPage() {
             {/* Main Content Area: 2-Column Split */}
             <div className="flex-1">
               <div className="mb-6 sm:mb-8">
-                <Breadcrumbs trail={[{ label: "Partner With Us", href: "/contact" }]} />
+                <Breadcrumbs trail={[{ label: "Contact", href: "/contact" }]} />
               </div>
 
               <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 items-start">
@@ -74,20 +79,20 @@ export default function ContactPage() {
                   <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
                     <span className="h-1.5 w-1.5 bg-[#F45A0A]" aria-hidden="true" />
                     <span className="text-xs font-mono font-medium uppercase tracking-[0.16em] text-[#F45A0A]">
-                      Partner With Us · Institutional Enquiry
+                      Contact
                     </span>
                     <span className="hidden sm:inline-block h-px w-10 bg-[#F45A0A]/30" aria-hidden="true" />
                   </div>
 
                   <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-[-0.03em] text-[#2B1810]">
-                    Let&apos;s explore what Orbit could look like at{" "}
+                    Tell us what you want to{" "}
                     <span className="font-[family-name:var(--font-serif)] italic font-normal text-[#F45A0A]">
-                      your school
+                      build
                     </span>
                   </h1>
 
                   <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#6A625C]">
-                    Tell us a little about your school and what you would like to explore. The {site.company} team can follow up to discuss programme fit, academic scheduling, student age groups, and potential next steps.
+                    Schools, businesses, future mentors and anyone who wants to see a product: choose what this is about and we will reply by email.
                   </p>
 
                   {/* Direct Contact Channels */}
@@ -129,7 +134,7 @@ export default function ContactPage() {
                     <HelpCircle className="h-4 w-4 text-[#F45A0A]" />
                     <span>Have a question first?</span>
                     <Link
-                      href="/faq"
+                      href="/orbit/faq"
                       className="font-semibold text-[#F45A0A] hover:text-[#D94B06] underline underline-offset-4 flex items-center gap-1"
                     >
                       <span>Read the FAQ</span>
@@ -148,7 +153,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* SECTION 2: WHAT HAPPENS NEXT — FORGE LAYOUT E: COLOR-INVERTING STEP CARDS */}
+      {/* SECTION 2: WHAT HAPPENS NEXT — LAYOUT E: COLOR-INVERTING STEP CARDS */}
       <section className="py-16 sm:py-24 bg-white" aria-labelledby="next-steps-title">
         <div className="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12">
           <SectionHeader
@@ -158,11 +163,11 @@ export default function ContactPage() {
               <>
                 From enquiry to{" "}
                 <span className="font-[family-name:var(--font-serif)] italic font-normal text-[#F45A0A]">
-                  campus plan
+                  first step
                 </span>
               </>
             }
-            intro="A straightforward three-step conversation shaped around your school's classes, facilities, and calendar."
+            intro="The same three steps, whether you run a school or a business."
             className="mb-12"
           />
 

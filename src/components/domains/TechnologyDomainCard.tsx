@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import type { TechnologyDomain } from "@/content/domainsData";
 import { DomainIcon } from "./DomainIcons";
 
@@ -10,20 +9,14 @@ export function TechnologyDomainCard({
   domain,
   isActive,
   onSelect,
-  onOpenModal,
 }: {
   domain: TechnologyDomain;
   isActive: boolean;
   onSelect: () => void;
-  onOpenModal: () => void;
 }) {
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (isActive) {
-      onOpenModal();
-    } else {
-      onSelect();
-    }
+    onSelect();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -39,8 +32,8 @@ export function TechnologyDomainCard({
       tabIndex={0}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      aria-label={`${domain.title} domain details`}
-      aria-current={isActive ? "true" : undefined}
+      aria-label={`${domain.title}`}
+      aria-pressed={isActive}
       className={`group relative flex h-[380px] sm:h-[410px] w-[290px] sm:w-[320px] lg:w-[340px] xl:w-[355px] shrink-0 overflow-hidden rounded-2xl bg-white select-none transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#F45A0A] focus:ring-offset-2 ${
         isActive
           ? "border-2 border-[#F45A0A] shadow-lg -translate-y-1"
@@ -108,24 +101,6 @@ export function TechnologyDomainCard({
           </p>
         </div>
 
-        {/* Bottom: Circular Arrow Action */}
-        <div className="pt-2">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenModal();
-            }}
-            aria-label={`Open details for ${domain.title}`}
-            className={`flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200 active:scale-95 ${
-              isActive
-                ? "bg-[#F45A0A] text-white shadow-sm"
-                : "bg-white border border-[#2B1810]/15 text-[#2B1810] group-hover:border-[#2B1810] group-hover:text-[#F45A0A]"
-            }`}
-          >
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
-        </div>
       </div>
 
       {/* RIGHT HALF (~50% width): High-Quality Cover Image */}

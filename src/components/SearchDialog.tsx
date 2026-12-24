@@ -2,76 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { navigation } from "@/content/site";
 import { Search, X, ArrowRight, CornerDownLeft } from "lucide-react";
 
-type SearchItem = {
-  title: string;
-  category: "Programme" | "Curriculum" | "Domains" | "Outcomes" | "Schools" | "Connect";
-  href: string;
-  description: string;
-};
+type SearchItem = { title: string; category: string; href: string; description: string };
 
 const SEARCH_ITEMS: SearchItem[] = [
-  {
-    title: "The Programme Overview",
-    category: "Programme",
-    href: "/programme",
-    description: "A year-round, school-embedded STEM and innovation layer.",
-  },
-  {
-    title: "Curriculum Journey (Classes 1–12)",
-    category: "Curriculum",
-    href: "/curriculum",
-    description: "7 progressive learning stages from primary curiosity to high school research.",
-  },
-  {
-    title: "How We Learn (FORGE Loop)",
-    category: "Programme",
-    href: "/how-we-learn",
-    description: "See-the-Science methodology and the FORGE engineering cycle.",
-  },
-  {
-    title: "Technology & Domains",
-    category: "Domains",
-    href: "/technology-and-domains",
-    description: "STEM, Robotics, IoT, AI, and Research tracks.",
-  },
-  {
-    title: "Student Outcomes & Portfolios",
-    category: "Outcomes",
-    href: "/student-outcomes",
-    description: "Verified capability portfolios, competition readiness, and college profiles.",
-  },
-  {
-    title: "For Schools & Leadership",
-    category: "Schools",
-    href: "/for-schools",
-    description: "Curriculum integration, on-campus facilitators, and lab enablement.",
-  },
-  {
-    title: "Events & Hackathons",
-    category: "Connect",
-    href: "/events",
-    description: "Orbit Ideathon, Maker Expo, and masterclasses with industry practitioners.",
-  },
-  {
-    title: "Stream Choice & Future Pathways",
-    category: "Curriculum",
-    href: "/stream-choice",
-    description: "Evidence-driven guidance for high-school stream and career selection.",
-  },
-  {
-    title: "Partner With Us / Contact",
-    category: "Connect",
-    href: "/contact",
-    description: "Schedule a dialogue for bringing Anvaddya Orbit to your school.",
-  },
-  {
-    title: "Frequently Asked Questions",
-    category: "Connect",
-    href: "/faq",
-    description: "Answers about curriculum timing, fees, hardware kits, and school setup.",
-  },
+  ...navigation.flatMap((item) =>
+    (item.children ?? [item]).map((link) => ({
+      title: link.label,
+      category: item.label,
+      href: link.href,
+      description: link.description ?? "",
+    })),
+  ),
+  { title: "Contact", category: "Connect", href: "/contact", description: "Schools, businesses, product demos and mentors." },
 ];
 
 export function SearchDialog({

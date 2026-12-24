@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "./Breadcrumbs";
-import { ForgeReveal } from "./forge/ForgeMotion";
+import { Reveal } from "./layouts/Motion";
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
@@ -87,7 +87,7 @@ export function LegalPage({
 
           <div className="legal max-w-3xl lg:col-span-9 space-y-12">
             {sections.map((s) => (
-              <ForgeReveal key={s.id}>
+              <Reveal key={s.id}>
                 <section id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-28">
                   <h2
                     id={`${s.id}-title`}
@@ -99,7 +99,7 @@ export function LegalPage({
                     {s.body}
                   </div>
                 </section>
-              </ForgeReveal>
+              </Reveal>
             ))}
           </div>
         </div>

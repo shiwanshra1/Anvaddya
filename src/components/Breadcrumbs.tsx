@@ -7,7 +7,8 @@ export type Crumb = { label: string; href: string };
 
 /** Visible breadcrumb trail + matching BreadcrumbList structured data. The last crumb is the current page. */
 export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
-  const items = [{ label: "Home", href: "/" }, ...trail];
+  const parent: Crumb[] = trail[0]?.href.startsWith("/orbit/") ? [{ label: "Orbit", href: "/orbit" }] : [];
+  const items = [{ label: "Home", href: "/" }, ...parent, ...trail];
   return (
     <>
       <nav aria-label="Breadcrumb">

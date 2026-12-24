@@ -16,10 +16,10 @@ export function HeroActions({ className = "" }: { className?: string }) {
 
       {/* Secondary CTA: Espresso Outline Pill */}
       <Link
-        href={cta.programme.href}
+        href={cta.schools.href}
         className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#2B1810] bg-transparent px-6 sm:px-7 py-3 sm:py-3.5 text-sm font-semibold text-[#2B1810] transition-all duration-150 hover:bg-[#2B1810] hover:text-[#FCFBF8] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#2B1810] focus:ring-offset-2"
       >
-        <span>Explore the Programme</span>
+        <span>See Orbit for Schools</span>
         <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
       </Link>
     </div>

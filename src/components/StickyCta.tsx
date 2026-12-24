@@ -34,7 +34,8 @@ export function StickyCta() {
     };
   }, [pathname]);
 
-  if (pathname === cta.primary.href) return null;
+  if (pathname === "/contact") return null;
+  const action = pathname.startsWith("/orbit") ? cta.primary : cta.company;
 
   return (
     <div
@@ -45,11 +46,11 @@ export function StickyCta() {
       aria-hidden={!visible}
     >
       <Link
-        href={cta.primary.href}
+        href={action.href}
         tabIndex={visible ? 0 : -1}
         className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-700 px-6 font-semibold text-white"
       >
-        {cta.primary.label}
+        {action.label}
         <Icon name="arrow" className="h-4 w-4" />
       </Link>
     </div>

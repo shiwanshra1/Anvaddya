@@ -1,14 +1,15 @@
 import type { IconName } from "@/components/Icon";
 
 export type PageKey =
-  | "programme"
-  | "curriculum"
-  | "technology"
-  | "howWeLearn"
-  | "outcomes"
-  | "streamChoice"
+  | "orbit"
+  | "solutions"
+  | "products"
+  | "farms"
+  | "one"
+  | "atithiflow"
+  | "resources"
+  | "about"
   | "forSchools"
-  | "events"
   | "faq"
   | "contact"
   | "privacy"
@@ -18,64 +19,30 @@ export type PageInfo = { title: string; href: string; summary: string; icon: Ico
 
 /** Single registry of public pages — drives home cards, related links, the 404 page, and sitemap.xml. */
 export const pages: Record<PageKey, PageInfo> = {
-  programme: {
-    title: "The Programme",
-    href: "/programme",
-    summary: "What Orbit is, how it's delivered, and what it is not.",
-    icon: "compass",
-  },
-  curriculum: {
-    title: "Curriculum",
-    href: "/curriculum",
-    summary: "Seven stages from tactile curiosity in Class 1 to a capstone in Class 12.",
-    icon: "network",
-  },
-  technology: {
-    title: "Technology & Domains",
-    href: "/technology-and-domains",
-    summary: "Five technology tracks applied across six real-world problem areas.",
-    icon: "robot",
-  },
-  howWeLearn: {
-    title: "How We Learn",
-    href: "/how-we-learn",
-    summary: "See-the-Science and the FORGE problem-solving loop.",
-    icon: "bulb",
-  },
-  outcomes: {
-    title: "Student Outcomes",
-    href: "/student-outcomes",
-    summary: "Portfolio-based evidence and six competencies.",
-    icon: "folder",
-  },
-  streamChoice: {
-    title: "Stream Choice & Pathways",
-    href: "/stream-choice",
-    summary: "Using two years of documented work to reflect on subject choices.",
-    icon: "scale",
-  },
+  orbit: { title: "Anvaddya Orbit", href: "/orbit", summary: "Our applied STEM and innovation programme for schools.", icon: "compass" },
+  solutions: { title: "Solutions", href: "/solutions", summary: "AI, automation, data, IoT and cloud for six industries.", icon: "logic" },
+  products: { title: "Products", href: "/products", summary: "Software we build for farms, schools and hospitality.", icon: "cube" },
+  farms: { title: "Anvaddya Farms", href: "/products/farms", summary: "Farm planning and daily care for Indian farmers.", icon: "leaf" },
+  one: { title: "Anvaddya One", href: "/products/one", summary: "The learning platform behind Orbit.", icon: "board" },
+  atithiflow: { title: "AtithiFlow", href: "/products/atithiflow", summary: "CRM for banquets, cafes and hotels.", icon: "calendar" },
+  resources: { title: "Brochures", href: "/resources", summary: "Brochures and the full catalogue to download.", icon: "folder" },
+  about: { title: "About Anvaddya", href: "/about", summary: "Who we are and how we work.", icon: "people" },
   forSchools: {
     title: "For Schools",
-    href: "/for-schools",
-    summary: "What a partnership includes and how it respects academic priorities.",
+    href: "/orbit/for-schools",
+    summary: "How Orbit fits around your school.",
     icon: "cap",
-  },
-  events: {
-    title: "Events & Experiences",
-    href: "/events",
-    summary: "Camps, the January Expo, and monthly practitioner masterclasses.",
-    icon: "calendar",
   },
   faq: {
     title: "FAQ",
-    href: "/faq",
+    href: "/orbit/faq",
     summary: "Straight answers to common questions from schools and parents.",
     icon: "bulb",
   },
   contact: {
-    title: "Partner With Us",
+    title: "Contact",
     href: "/contact",
-    summary: "Start a conversation about bringing Orbit to your school.",
+    summary: "Schools, businesses, demos and mentors: start here.",
     icon: "mail",
   },
   privacy: {
@@ -92,27 +59,7 @@ export const pages: Record<PageKey, PageInfo> = {
   },
 };
 
-/** The eight programme pages shown as cards on the home page. */
-export const explorePages: PageKey[] = [
-  "programme",
-  "curriculum",
-  "technology",
-  "howWeLearn",
-  "outcomes",
-  "streamChoice",
-  "forSchools",
-  "events",
-];
-
 /** "Keep exploring" links shown near the end of each page. */
 export const related: Partial<Record<PageKey, PageKey[]>> = {
-  programme: ["curriculum", "howWeLearn", "forSchools"],
-  curriculum: ["technology", "streamChoice", "outcomes"],
-  technology: ["howWeLearn", "curriculum", "events"],
-  howWeLearn: ["outcomes", "technology", "forSchools"],
-  outcomes: ["streamChoice", "howWeLearn", "events"],
-  streamChoice: ["outcomes", "curriculum", "faq"],
-  forSchools: ["programme", "events", "faq"],
-  events: ["forSchools", "outcomes", "programme"],
-  faq: ["programme", "forSchools", "curriculum"],
+  faq: ["orbit", "forSchools", "resources"],
 };

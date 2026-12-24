@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { normalise, validate, type EnquiryInput } from "@/lib/enquiry";
+import { enquiryType, normalise, validate, type EnquiryInput } from "@/lib/enquiry";
 
 /**
- * POST /api/enquiry — delivers a school partnership enquiry by email via Resend.
+ * POST /api/enquiry — delivers a website enquiry (school, business, demo or mentor) by email via Resend.
  *
  * Required env (see .env.example):
  *   RESEND_API_KEY      Resend API key
@@ -34,17 +34,22 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
+const heading = (d: EnquiryInput) => `New enquiry: ${enquiryType(d.type)?.label ?? d.type}`;
+
 function rows(d: EnquiryInput): [string, string][] {
+  const isSchool = d.type === "school";
   return [
+    ["Enquiry about", enquiryType(d.type)?.label ?? d.type],
+    ...(d.type === "demo" ? [["Product", d.product] as [string, string]] : []),
     ["Name", d.name],
-    ["Work email", d.email],
+    ["Email", d.email],
     ["Phone", d.phone || "—"],
-    ["School / institution", d.school],
-    ["Role", d.role],
+    [isSchool ? "School / institution" : "Organisation", d.school],
+    ...(isSchool ? [["Role", d.role] as [string, string]] : []),
     ["City", d.city],
-    ["State", d.state],
-    ["Classes of interest", d.classes.join(", ")],
-    ["Message / areas of interest", d.message || "—"],
+    ["State", d.state || "—"],
+    ...(isSchool ? [["Classes of interest", d.classes.join(", ")] as [string, string]] : []),
+    ["Message", d.message || "—"],
     ["Consent to follow-up", d.consent ? "Yes" : "No"],
   ];
 }
@@ -59,8 +64,8 @@ function renderHtml(d: EnquiryInput) {
   return `<!doctype html><html><body style="margin:0;background:#fff7ed;font-family:Arial,Helvetica,sans-serif">
 <div style="max-width:640px;margin:0 auto;padding:28px 16px">
   <div style="background:#431407;color:#fff;border-radius:12px 12px 0 0;padding:22px 24px">
-    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#fdba74">Anvaddya Orbit · Website enquiry</div>
-    <div style="font-size:22px;margin-top:6px">New school partnership enquiry</div>
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#fdba74">Anvaddya · Website enquiry</div>
+    <div style="font-size:22px;margin-top:6px">${escapeHtml(heading(d))}</div>
   </div>
   <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:0 0 12px 12px">${body}</table>
   <p style="color:#57534e;font-size:12px;margin-top:16px">Reply to this email to respond directly to ${escapeHtml(d.name)}.</p>
@@ -68,7 +73,7 @@ function renderHtml(d: EnquiryInput) {
 }
 
 function renderText(d: EnquiryInput) {
-  return ["New school partnership enquiry — Anvaddya Orbit", "", ...rows(d).map(([k, v]) => `${k}: ${v}`)].join("\n");
+  return [heading(d), "", ...rows(d).map(([k, v]) => `${k}: ${v}`)].join("\n");
 }
 
 const MAX_BODY_BYTES = 20_000;
@@ -142,7 +147,7 @@ export async function POST(request: Request) {
       from,
       to: to.split(",").map((s) => s.trim()).filter(Boolean),
       replyTo: data.email,
-      subject: `New partnership enquiry — ${data.school} (${data.city})`.replace(/\s+/g, " "),
+      subject: `${heading(data)}: ${data.school} (${data.city})`.replace(/\s+/g, " "),
       html: renderHtml(data),
       text: renderText(data),
     });

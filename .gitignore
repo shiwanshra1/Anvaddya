@@ -16,3 +16,6 @@ next-env.d.ts
 *.pem
 npm-debug.log*
 .vercel
+
+# app installers: too big for git, hosted separately (see README)
+/public/downloads/apps/

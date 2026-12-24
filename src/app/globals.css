@@ -310,7 +310,7 @@
 }
 
 /* ==============================================================================
-   FORGE MASTER ANIMATION CATALOG KEYFRAMES (Adapted to Anvaddya Orbit 2D Engine)
+   ANIMATION KEYFRAMES (Adapted to Anvaddya Orbit 2D Engine)
    ============================================================================== */
 
 /* ANIM-SVG-01: Traveling SVG Perimeter Border Beam */
@@ -414,11 +414,11 @@
 }
 
 /* ANIM-HVR-01: Diagonal Corner Expansion Hover */
-.forge-corner-card {
+.corner-card {
   position: relative;
   overflow: hidden;
 }
-.forge-corner {
+.corner {
   position: absolute;
   width: 22%;
   height: 22%;
@@ -430,20 +430,20 @@
     height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     border-radius 0.45s ease;
 }
-.forge-corner-tr {
+.corner-tr {
   top: 0;
   right: 0;
   border-radius: 0 16px 0 100%;
 }
-.forge-corner-bl {
+.corner-bl {
   bottom: 0;
   left: 0;
   border-radius: 0 100% 0 16px;
 }
-.forge-corner-card:hover .forge-corner-tr,
-.forge-corner-card:hover .forge-corner-bl,
-.forge-corner-card:focus-within .forge-corner-tr,
-.forge-corner-card:focus-within .forge-corner-bl {
+.corner-card:hover .corner-tr,
+.corner-card:hover .corner-bl,
+.corner-card:focus-within .corner-tr,
+.corner-card:focus-within .corner-bl {
   width: 100%;
   height: 100%;
   border-radius: 16px;

@@ -7,6 +7,22 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   poweredByHeader: false,
+  // Old school-site links. Pages that explained the programme in detail were taken down and now lead to the overview.
+  async redirects() {
+    return [
+      {
+        source:
+          "/:page(for-schools|faq)",
+        destination: "/orbit/:page",
+        permanent: true,
+      },
+      {
+        source: "/:page(programme|curriculum|technology-and-domains|how-we-learn|student-outcomes|stream-choice|events)",
+        destination: "/orbit",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },

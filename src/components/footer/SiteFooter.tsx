@@ -66,15 +66,13 @@ export function SiteFooter() {
   }, [inView]);
 
   // Extract columns
-  const programmeCol = footerColumns.find((c) => c.title.toLowerCase().includes("programme")) || footerColumns[0];
-  const studentsCol = footerColumns.find((c) => c.title.toLowerCase().includes("students")) || footerColumns[1];
-  const connectCol = footerColumns.find((c) => c.title.toLowerCase().includes("connect")) || footerColumns[2];
+  const [programmeCol, studentsCol, connectCol] = footerColumns;
 
   return (
     <footer
       ref={footerRef}
       id="site-footer"
-      aria-label="Anvaddya Orbit Site Footer"
+      aria-label="Anvaddya site footer"
       className="relative bg-[#2B1810] text-[#FCFBF8] overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 pt-16 sm:pt-20 lg:pt-24">
@@ -89,21 +87,21 @@ export function SiteFooter() {
           <div className="lg:col-span-5 xl:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-6 xl:gap-8">
             <div className="footer-anim-column">
               <FooterLinkColumn
-                title="PROGRAMME"
+                title="EDUCATION"
                 links={programmeCol.links}
                 hasOrangeMarker={true}
               />
             </div>
             <div className="footer-anim-column">
               <FooterLinkColumn
-                title="STUDENTS & SCHOOLS"
+                title="TECHNOLOGY"
                 links={studentsCol.links}
                 hasOrangeMarker={false}
               />
             </div>
             <div className="footer-anim-column">
               <FooterLinkColumn
-                title="CONNECT"
+                title="COMPANY"
                 links={connectCol.links}
                 hasOrangeMarker={true}
               />

@@ -3,26 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { X, ArrowRight, Mail, MapPin } from "lucide-react";
-import { cta, site } from "@/content/site";
+import { cta, navigation, site } from "@/content/site";
 
-type MenuItem = {
-  index: string;
-  label: string;
-  href: string;
-  tagline: string;
-};
-
-const MENU_ITEMS: MenuItem[] = [
-  { index: "01", label: "The Programme", href: "/programme", tagline: "Year-round STEM layer for schools" },
-  { index: "02", label: "Curriculum Journey", href: "/curriculum", tagline: "Stages across Classes 1 to 12" },
-  { index: "03", label: "How We Learn", href: "/how-we-learn", tagline: "See-the-Science & the FORGE loop" },
-  { index: "04", label: "Stream Choice", href: "/stream-choice", tagline: "Evidence-driven academic pathways" },
-  { index: "05", label: "Technology & Domains", href: "/technology-and-domains", tagline: "STEM, Robotics, IoT, AI & Research" },
-  { index: "06", label: "Student Outcomes", href: "/student-outcomes", tagline: "Verified portfolios & competencies" },
-  { index: "07", label: "For Schools", href: "/for-schools", tagline: "Leadership, infrastructure & facilitators" },
-  { index: "08", label: "Events & Hackathons", href: "/events", tagline: "Ideathons, expos & masterclasses" },
-  { index: "09", label: "Frequently Asked Questions", href: "/faq", tagline: "Direct answers for educators & parents" },
-];
+const MENU_ITEMS = navigation
+  .flatMap((item) => (item.children ? item.children : [item]))
+  .map((link, i) => ({ index: String(i + 1).padStart(2, "0"), label: link.label, href: link.href, tagline: link.description }));
 
 export function SideMenuDrawer({
   isOpen,
@@ -150,11 +135,11 @@ export function SideMenuDrawer({
           </div>
 
           <Link
-            href={cta.primary.href}
+            href={cta.company.href}
             onClick={onClose}
             className="flex w-full items-center justify-center gap-2 border border-[#F45A0A] bg-[#F45A0A] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#FFFFFF] transition-all hover:bg-[#2B1810] hover:border-[#2B1810]"
           >
-            <span>Discuss a School Partnership</span>
+            <span>{cta.company.label}</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

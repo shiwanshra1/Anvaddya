@@ -5,9 +5,8 @@ import gsap from "gsap";
 import { HeroEyebrow } from "./HeroEyebrow";
 import { AnimatedHeadline } from "./AnimatedHeadline";
 import { HeroActions } from "./HeroActions";
-import { InnovationCircuit } from "./InnovationCircuit";
 
-export function HeroSection() {
+export function HeroSection({ photo }: { photo: string }) {
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -120,18 +119,16 @@ export function HeroSection() {
 
                 {/* 3. Supporting Description */}
                 <p className="hero-description mt-5 sm:mt-6 max-w-xl text-sm leading-relaxed text-[#6A625C] sm:text-base">
-                  Anvaddya Orbit brings applied STEM, robotics, IoT, AI, research, and real-world problem-solving into the
-                  school journey. Students move beyond memorising concepts to experimenting, building, testing ideas, and
-                  documenting what they learn.
+                  Anvaddya Orbit is an applied STEM and innovation programme for Classes 1 to 12. It runs inside your school, alongside CBSE and ICSE academics.
                 </p>
 
                 {/* 4. Action Buttons (Orange Pill + White Pill) */}
                 <HeroActions className="mt-7 sm:mt-8" />
               </div>
 
-              {/* RIGHT COLUMN: The Innovation Circuit Graphic (~56%) */}
+              {/* RIGHT COLUMN: Photo */}
               <div className="hero-circuit w-full lg:col-span-7 xl:col-span-7">
-                <InnovationCircuit />
+                <img src={photo} alt="" width={1152} height={864} className="aspect-[4/3] w-full rounded-3xl object-cover" />
               </div>
             </div>
           </div>

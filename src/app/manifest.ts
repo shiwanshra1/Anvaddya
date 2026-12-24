@@ -3,8 +3,8 @@ import { site } from "@/content/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.programme,
-    short_name: "Orbit",
+    name: site.company,
+    short_name: "Anvaddya",
     description: site.description,
     start_url: "/",
     display: "browser",

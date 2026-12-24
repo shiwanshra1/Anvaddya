@@ -8,12 +8,10 @@ export function TechnologyCarousel({
   domains,
   currentIndex,
   onIndexChange,
-  onOpenModal,
 }: {
   domains: TechnologyDomain[];
   currentIndex: number;
   onIndexChange: (idx: number) => void;
-  onOpenModal: (domain: TechnologyDomain) => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -186,7 +184,6 @@ export function TechnologyCarousel({
                 domain={domain}
                 isActive={isActive}
                 onSelect={() => onIndexChange(index)}
-                onOpenModal={() => onOpenModal(domain)}
               />
             );
           })}

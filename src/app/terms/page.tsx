@@ -23,11 +23,10 @@ export default function TermsPage() {
     <LegalPage
       title="Terms of Use"
       href="/terms"
-      updated="13 October 2026"
+      updated="24 December 2026"
       intro={
         <p>
-          These terms apply to your use of this website, operated by {site.legalName} (&ldquo;{site.company}&rdquo;,
-          &ldquo;we&rdquo;). By using the website you agree to them. If you don&apos;t agree, please don&apos;t use the site.
+          These terms apply to your use of this website, operated by {site.company} (&ldquo;we&rdquo;). By using the website you agree to them. If you don&apos;t agree, please don&apos;t use the site.
         </p>
       }
       sections={[
@@ -36,8 +35,8 @@ export default function TermsPage() {
           title: "About this website",
           body: (
             <p>
-              This website gives information about the {site.programme} programme and lets schools send a partnership
-              enquiry. It does not create an agreement between you and {site.company}. Any school partnership is set out
+              This website gives information about {site.company}, the {site.programme} programme, our products and our solutions,
+              and lets you send an enquiry. It does not create an agreement between you and {site.company}. Any partnership or project is set out
               in a separate written agreement, which takes priority over anything on this website.
             </p>
           ),
@@ -79,7 +78,7 @@ export default function TermsPage() {
           body: (
             <p>
               The text, design, and graphics on this website, and the names {site.company} and {site.programme}, belong to{" "}
-              {site.company} unless stated otherwise. You may view and share pages for personal or internal school use,
+              {site.company} unless stated otherwise. You may view and share pages for personal or internal use,
               but you may not copy or republish the content commercially without our written permission.
             </p>
           ),

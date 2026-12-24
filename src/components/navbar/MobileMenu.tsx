@@ -3,26 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowRight, MapPin, Mail, X } from "lucide-react";
-import { cta, site } from "@/content/site";
+import { cta, navigation, site } from "@/content/site";
 
-type MobileNavItem = {
-  index: string;
-  label: string;
-  href: string;
-  description: string;
-};
-
-const MOBILE_NAV_ITEMS: MobileNavItem[] = [
-  { index: "01", label: "The Programme", href: "/programme", description: "A year-round STEM layer for schools" },
-  { index: "02", label: "Curriculum Journey", href: "/curriculum", description: "Classes 1–12 stage by stage" },
-  { index: "03", label: "How We Learn", href: "/how-we-learn", description: "See-the-Science and the FORGE loop" },
-  { index: "04", label: "Stream Choice", href: "/stream-choice", description: "Evidence-driven reflections for senior school" },
-  { index: "05", label: "Technology & Domains", href: "/technology-and-domains", description: "STEM, Robotics, IoT, AI, and Research" },
-  { index: "06", label: "Student Outcomes", href: "/student-outcomes", description: "Portfolios, competencies, and graduate profile" },
-  { index: "07", label: "For Schools", href: "/for-schools", description: "Integration model, lab design, and facilitators" },
-  { index: "08", label: "Events & Hackathons", href: "/events", description: "Orbit Ideathon, camps, and masterclasses" },
-  { index: "09", label: "FAQ", href: "/faq", description: "Frequently asked questions for leadership" },
-];
+const MOBILE_NAV_ITEMS = navigation
+  .flatMap((item) => (item.children ? item.children : [item]))
+  .map((link, i) => ({ index: String(i + 1).padStart(2, "0"), label: link.label, href: link.href, description: link.description }));
 
 export function MobileMenu({
   isOpen,
@@ -144,11 +129,11 @@ export function MobileMenu({
           </div>
 
           <Link
-            href={cta.primary.href}
+            href={cta.company.href}
             onClick={onClose}
             className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#F45A0A] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#D94B06]"
           >
-            <span>Discuss a School Partnership</span>
+            <span>{cta.company.label}</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

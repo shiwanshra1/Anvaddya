@@ -24,7 +24,7 @@ export function SchoolPartnershipCta({
   titleAccent = "your school",
   body = "Explore how Anvaddya Orbit can complement your school's learning environment and help students turn curiosity into demonstrable capability.",
   buttonLabel = "Start a Conversation",
-  buttonHref = "/contact",
+  buttonHref = "/contact?type=school",
   metaText = "Schools · Partnerships · Impact",
 }: SchoolPartnershipCtaProps) {
   const sectionRef = useRef<HTMLElement>(null);

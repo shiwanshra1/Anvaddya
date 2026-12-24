@@ -27,12 +27,12 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       href="/privacy"
-      updated="13 October 2026"
+      updated="24 December 2026"
       intro={
         <p>
-          This policy explains what information {site.legalName} (&ldquo;{site.company}&rdquo;, &ldquo;we&rdquo;)
-          collects through this website, why we collect it, and the choices you have. This website is for schools and
-          educators exploring the {site.programme} programme. It does not have user accounts and does not take payments.
+          This policy explains what information {site.company} (&ldquo;we&rdquo;)
+          collects through this website, why we collect it, and the choices you have. This website is for schools,
+          organisations and people interested in {site.programme}, our products and our solutions. It does not have user accounts and does not take payments.
         </p>
       }
       sections={[
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           title: "Who we are",
           body: (
             <p>
-              This website is operated by {site.legalName}, based in {site.contact.headquarters}, India. For any privacy
+              This website is operated by {site.company}, based in {site.contact.headquarters}, India. For any privacy
               question or request, email <a href={`mailto:${email}`}>{email}</a>.
             </p>
           ),
@@ -52,11 +52,11 @@ export default function PrivacyPage() {
           body: (
             <>
               <h3>Information you give us</h3>
-              <p>When you submit the partnership enquiry form, we receive:</p>
+              <p>When you submit the enquiry form, we receive:</p>
               <ul>
-                <li>your name, work email address, and (optionally) phone number;</li>
-                <li>your school or institution, your role, and its city and state;</li>
-                <li>the classes you are interested in and any message you write;</li>
+                <li>what your enquiry is about, your name, email address, and (optionally) phone number;</li>
+                <li>your school, organisation or place of work or study, its city and (where given) state, and your role if you are writing for a school;</li>
+                <li>the classes or product you are interested in and any message you write;</li>
                 <li>your confirmation that we may contact you about the enquiry.</li>
               </ul>
               <p>
@@ -81,8 +81,8 @@ export default function PrivacyPage() {
           title: "How we use it",
           body: (
             <ul>
-              <li>To reply to your enquiry and discuss a possible school partnership.</li>
-              <li>To keep a record of our correspondence with your school.</li>
+              <li>To reply to your enquiry and discuss a possible partnership, project, demo or mentoring role.</li>
+              <li>To keep a record of our correspondence with you.</li>
               <li>To protect the website and the enquiry form from spam and misuse.</li>
               <li>If you consent, to understand which pages are useful so we can improve the site.</li>
             </ul>
@@ -177,7 +177,7 @@ export default function PrivacyPage() {
           title: "Children",
           body: (
             <p>
-              This website is intended for school leaders, educators, and parents. It is not directed at children, and
+              This website is intended for adults: school leaders, educators, parents, businesses and mentors. It is not directed at children, and
               we don&apos;t knowingly collect personal information from children through it.
             </p>
           ),

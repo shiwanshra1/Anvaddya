@@ -7,8 +7,8 @@ import { COMPANY_MENTORS } from "@/content/mentorNetworks";
 import { LogoCard } from "./LogoCard";
 
 export function CompanyMentorsSection() {
-  const row1 = COMPANY_MENTORS.slice(0, 4); // Wipro, Adobe, Google, Microsoft (or Vivo)
-  const row2 = COMPANY_MENTORS.slice(4, 8); // Infosys, Nothing, Vivo, GSoC
+  const row1 = COMPANY_MENTORS.slice(0, 4);
+  const row2 = COMPANY_MENTORS.slice(4, 8);
 
   return (
     <div className="relative w-full">
@@ -41,13 +41,13 @@ export function CompanyMentorsSection() {
 
           {/* Minimalist Interactive CTA */}
           <Link
-            href="/programme"
+            href="/contact?type=mentor"
             className="group mt-6 sm:mt-8 inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#2B1810] hover:text-[#F45A0A] transition-colors duration-200"
           >
             <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#F45A0A] text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:translate-x-0.5">
               <ArrowRight className="h-4 w-4" />
             </span>
-            <span>Our Company Network</span>
+            <span>Become a Mentor</span>
             <span
               className="hidden sm:inline-block h-px w-10 sm:w-14 bg-[#F45A0A]/40 transition-all duration-300 group-hover:w-20 group-hover:bg-[#F45A0A]"
               aria-hidden="true"
