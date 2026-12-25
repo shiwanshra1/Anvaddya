@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowRight, MapPin, Mail, X } from "lucide-react";
+import { ArrowRight, LogIn, MapPin, Mail, X } from "lucide-react";
 import { cta, navigation, site } from "@/content/site";
 
 const MOBILE_NAV_ITEMS = navigation
@@ -127,6 +127,15 @@ export function MobileMenu({
               </a>
             </div>
           </div>
+
+          <a
+            href={cta.login.href}
+            onClick={onClose}
+            className="mb-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] border border-[#2B1810] px-5 py-3 text-sm font-semibold text-[#2B1810] transition-colors hover:bg-[#E9D8C0]/45"
+          >
+            <LogIn className="h-4 w-4" aria-hidden="true" />
+            <span>{cta.login.label}</span>
+          </a>
 
           <Link
             href={cta.company.href}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Search, ChevronDown, ArrowUpRight, Menu, X } from "lucide-react";
+import { LogIn, Search, ChevronDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { cta, navigation } from "@/content/site";
 import { SearchPanel } from "./SearchPanel";
@@ -100,11 +100,11 @@ export function Navbar() {
           {/* LEFT: Logo Lockup & Divider */}
           <div className="relative z-10 flex items-center">
             <BrandLogoLockup orbit={pathname.startsWith("/orbit")} />
-            <div className="hidden lg:block h-6 w-px bg-[#2B1810]/12 ml-6 mr-8" aria-hidden="true" />
+            <div className="hidden lg:block h-6 w-px bg-[#2B1810]/12 ml-5 mr-5 xl:ml-6 xl:mr-8" aria-hidden="true" />
           </div>
 
           {/* CENTER: Navigation Links (Desktop) */}
-          <nav ref={navRef} aria-label="Primary Navigation" className="hidden lg:flex items-center gap-7 xl:gap-8">
+          <nav ref={navRef} aria-label="Primary Navigation" className="hidden lg:flex items-center gap-4 xl:gap-8">
             {navigation.map((item) => {
               const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
               const isOpen = openMenu === item.href;
@@ -176,7 +176,7 @@ export function Navbar() {
           {/* RIGHT: Search, Partner CTA, Menu Button */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3.5">
             {/* Divider */}
-            <div className="hidden sm:block h-6 w-px bg-[#2B1810]/12 mr-1.5" aria-hidden="true" />
+            <div className="hidden sm:block lg:hidden xl:block h-6 w-px bg-[#2B1810]/12 mr-1.5" aria-hidden="true" />
 
             {/* Circular Coffee Froth Search Button */}
             <button
@@ -189,6 +189,17 @@ export function Navbar() {
               <Search className="h-4 w-4" />
             </button>
 
+            {/* Orbit One login. On phones it sits in the menu instead. */}
+            <a
+              href={cta.login.href}
+              aria-label={cta.login.label}
+              title={cta.login.label}
+              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#2B1810]/25 px-4 py-2.5 text-sm font-semibold text-[#2B1810] transition-colors hover:border-[#2B1810] hover:bg-[#E9D8C0]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F45A0A]"
+            >
+              <LogIn className="h-4 w-4 lg:hidden xl:block" aria-hidden="true" />
+              Log in
+            </a>
+
             {/* Solid Orange Pill Button: Partner With Us ↗ */}
             <Link
               href={(pathname.startsWith("/orbit") ? cta.primary : cta.company).href}
@@ -198,7 +209,7 @@ export function Navbar() {
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#F45A0A")}
             >
               <span>{cta.company.label}</span>
-              <ArrowUpRight className="hidden h-4 w-4 sm:block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="hidden h-4 w-4 sm:block lg:hidden xl:block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
 
             {/* Circular Menu Button */}
